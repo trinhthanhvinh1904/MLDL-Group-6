@@ -1,0 +1,31 @@
+[project]
+name = "usth-bc404b"
+version = "2026.1"
+description = "USTH BC4.04b Machine Learning & Deep Learning Applications - AAM baseline and CNN facial expression project"
+requires-python = "==3.12.*"
+# Loose versions: X.Y = at least X.Y, same major version (no uv.lock in the repository: uv picks the
+# latest compatible versions). Tested in 2026 with TensorFlow 2.22, Keras 3.16, NumPy 2.5, pandas 3.1, OpenCV 5.1.
+dependencies = [
+    "tensorflow~=2.18",
+    "keras~=3.8",
+    "numpy~=2.1",
+    "scipy~=1.14",
+    "pandas~=3.0",
+    "matplotlib~=3.9",
+    "opencv-python~=5.0",
+    "scikit-image~=0.25",
+    "scikit-learn~=1.6",
+    "joblib~=1.4",
+    "PyQt6~=6.8",
+    "orange3~=3.38",
+]
+
+[dependency-groups]
+dev = ["pytest~=9.0"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = [".", "correction", "outils"]
+testpaths = ["tests"]

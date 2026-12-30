@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+cohn-kanade-organised/
+*.zip
+*.zip.*
+*.keras
+*.h5
+*.npy
+*.npz
+*.pkl
+*.tab
