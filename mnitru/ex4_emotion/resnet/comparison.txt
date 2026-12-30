@@ -1,0 +1,23 @@
+same samples, labels, subjects and folds: yes (902 photos, 123 subjects)
+recall               AAM + SVM         CNN  ResNet50V2     n
+Neutral                  98.5%       93.1%       97.0%   593
+Anger                    84.4%       86.7%       82.2%    45
+Disgust                  94.9%       94.9%       96.6%    59
+Fear                     72.0%       80.0%       88.0%    25
+Happiness                98.6%       91.3%      100.0%    69
+Sadness                  71.4%       67.9%       64.3%    28
+Surprise                 97.6%       97.6%       97.6%    83
+accuracy                 95.9%       92.0%       95.2%
+balanced accuracy        88.2%       87.3%       89.4%
+macro-F1                 90.4%       83.4%       89.1%
+
+difference in points [95% CI, 5000 bootstrap draws of subjects]
+CNN - AAM + SVM: accuracy -3.9 [-7.2, -0.9], balanced accuracy -0.9 [-5.9, +4.2], macro-F1 -7.0 [-12.1, -1.4]
+ResNet50V2 - AAM + SVM: accuracy -0.7 [-3.0, +1.4], balanced accuracy +1.2 [-3.0, +5.4], macro-F1 -1.4 [-5.2, +2.8]
+ResNet50V2 - CNN: accuracy +3.2 [+0.8, +6.1], balanced accuracy +2.0 [-2.5, +6.6], macro-F1 +5.7 [+1.1, +10.3]
+
+ResNet50V2 head retrained with 4 random seeds, same 5 folds (seed 0 = the run above, up to float16 rounding)
+head seed 0: accuracy 0.952 balanced 0.893 macro-F1 0.890
+head seed 1: accuracy 0.961 balanced 0.889 macro-F1 0.899
+head seed 2: accuracy 0.958 balanced 0.882 macro-F1 0.900
+head seed 3: accuracy 0.952 balanced 0.878 macro-F1 0.885

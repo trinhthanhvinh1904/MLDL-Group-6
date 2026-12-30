@@ -1,0 +1,17 @@
+EmotionResNet, same 5 subject folds, mean +/- std over 4 head seeds
+loss                               accuracy       balanced       macro-F1       NLL    mean output entropy
+weighted cross-entropy (in use)    95.6 +/- 0.4   88.6 +/- 0.7   89.4 +/- 0.7  0.200  0.048
+plain cross-entropy                95.6 +/- 0.4   86.8 +/- 1.0   88.7 +/- 0.9  0.184  0.045
+weighted CE - 0.1 x entropy        95.3 +/- 0.3   88.4 +/- 0.4   88.8 +/- 0.3  0.187  0.053
+weighted focal CE (gamma 2)        95.3 +/- 0.6   87.9 +/- 0.3   88.4 +/- 0.9  0.177  0.079
+
+recall per class, mean of 4 seeds (%): Neutral, Anger, Disgust, Fear, Happiness, Sadness, Surprise
+weighted cross-entropy (in use)      97.9   80.0   94.5   87.0   99.6   62.5   98.5
+plain cross-entropy                  98.8   76.7   94.1   83.0  100.0   58.0   97.3
+weighted CE - 0.1 x entropy          97.6   78.3   94.9   87.0   99.6   63.4   97.9
+weighted focal CE (gamma 2)          97.8   80.0   93.6   88.0   99.3   58.9   97.9
+
+difference with the loss in use, points [95% CI, bootstrap of subjects, mean of the 4 seeds]: accuracy, balanced, macro-F1
+plain cross-entropy                +0.0 [-0.6, +0.7]  -1.7 [-3.4, -0.3]  -0.7 [-2.1, +0.7]
+weighted CE - 0.1 x entropy        -0.3 [-0.8, +0.1]  -0.2 [-1.4, +1.1]  -0.6 [-1.8, +0.6]
+weighted focal CE (gamma 2)        -0.3 [-0.9, +0.2]  -0.7 [-2.0, +0.7]  -0.9 [-2.2, +0.4]

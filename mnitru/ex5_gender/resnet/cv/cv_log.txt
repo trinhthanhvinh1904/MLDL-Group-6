@@ -1,0 +1,42 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798626859.096730    5184 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798626863.745343    5184 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+=== fold 1/5: 737 train, 183 test samples
+class weights: Male 1.25, Female 0.88
+E0000 00:00:1798627013.663826    3964 util.cc:131] oneDNN supports DT_HALF only on platforms with AVX-512. Falling back to the default Eigen-based implementation if present.
+class weights: Male 1.25, Female 0.88
+    fold accuracy 0.989, balanced 0.992
+=== fold 2/5: 736 train, 184 test samples
+class weights: Male 1.26, Female 0.88
+class weights: Male 1.26, Female 0.88
+    fold accuracy 0.908, balanced 0.858
+=== fold 3/5: 736 train, 184 test samples
+class weights: Male 1.26, Female 0.88
+class weights: Male 1.26, Female 0.88
+WARNING:tensorflow:5 out of the last 13 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x0000028C07DF7560> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+    fold accuracy 0.880, balanced 0.903
+=== fold 4/5: 736 train, 184 test samples
+class weights: Male 1.26, Female 0.87
+class weights: Male 1.26, Female 0.88
+WARNING:tensorflow:5 out of the last 13 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x0000028C04DAE8E0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+    fold accuracy 1.000, balanced 1.000
+=== fold 5/5: 735 train, 185 test samples
+class weights: Male 1.26, Female 0.87
+class weights: Male 1.26, Female 0.87
+    fold accuracy 0.930, balanced 0.943
+Subject-independent 5-fold cross-validation: 920 samples
+accuracy = 0.941   balanced accuracy (mean recall per class) = 0.939
+confusion matrix (rows = actual, columns = predicted): Male, Female
+    Male   281    20
+  Female    34   585
+              precision    recall  f1-score   support
+
+        Male      0.892     0.934     0.912       301
+      Female      0.967     0.945     0.956       619
+
+    accuracy                          0.941       920
+   macro avg      0.930     0.939     0.934       920
+weighted avg      0.942     0.941     0.942       920
+
+... figure saved: results\ex5\resnet\cv\cnn_emotion_01.png

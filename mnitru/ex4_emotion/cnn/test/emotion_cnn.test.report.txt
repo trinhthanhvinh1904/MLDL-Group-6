@@ -1,0 +1,24 @@
+Test set (subjects never seen in training): 226 samples
+accuracy = 0.925   balanced accuracy (mean recall per class) = 0.877
+confusion matrix (rows = actual, columns = predicted): Neutral, Anger, Disgust, Fear, Happiness, Sadness, Surprise
+    Neutral   138    10     0     0     0     0     0
+      Anger     1    10     0     0     0     0     0
+    Disgust     0     0    13     0     1     0     0
+       Fear     0     2     0     4     0     0     0
+  Happiness     0     0     0     0    17     0     0
+    Sadness     1     1     0     0     0     6     0
+   Surprise     1     0     0     0     0     0    21
+              precision    recall  f1-score   support
+
+     Neutral      0.979     0.932     0.955       148
+       Anger      0.435     0.909     0.588        11
+     Disgust      1.000     0.929     0.963        14
+        Fear      1.000     0.667     0.800         6
+   Happiness      0.944     1.000     0.971        17
+     Sadness      1.000     0.750     0.857         8
+    Surprise      1.000     0.955     0.977        22
+
+    accuracy                          0.925       226
+   macro avg      0.908     0.877     0.873       226
+weighted avg      0.954     0.925     0.933       226
+

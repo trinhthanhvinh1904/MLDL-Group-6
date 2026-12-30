@@ -1,0 +1,21 @@
+same samples, labels, subjects and folds: yes (902 photos, 123 subjects)
+recall                   AAM + SVM             CNN          ResNet  ResNet+entropy     n
+Neutral                      98.5%           93.1%           97.0%           98.1%   593
+Anger                        84.4%           86.7%           82.2%           82.2%    45
+Disgust                      94.9%           94.9%           96.6%           96.6%    59
+Fear                         72.0%           80.0%           88.0%           92.0%    25
+Happiness                    98.6%           91.3%          100.0%          100.0%    69
+Sadness                      71.4%           67.9%           64.3%           71.4%    28
+Surprise                     97.6%           97.6%           97.6%           97.6%    83
+accuracy                     95.9%           92.0%           95.2%           96.3%
+balanced accuracy            88.2%           87.3%           89.4%           91.1%
+macro-F1                     90.4%           83.4%           89.1%           91.3%
+
+difference in points [95% CI, 5000 bootstrap draws of subjects]
+CNN - AAM + SVM: accuracy -3.9 [-7.2, -0.9], balanced accuracy -0.9 [-5.9, +4.2], macro-F1 -7.0 [-12.1, -1.4]
+ResNet - AAM + SVM: accuracy -0.7 [-3.0, +1.4], balanced accuracy +1.2 [-3.0, +5.4], macro-F1 -1.4 [-5.2, +2.8]
+ResNet - CNN: accuracy +3.2 [+0.8, +6.1], balanced accuracy +2.0 [-2.5, +6.6], macro-F1 +5.7 [+1.1, +10.3]
+ResNet+entropy - AAM + SVM: accuracy +0.4 [-1.2, +2.1], balanced accuracy +2.9 [-1.5, +7.4], macro-F1 +0.9 [-2.6, +4.6]
+ResNet+entropy - CNN: accuracy +4.3 [+1.7, +7.4], balanced accuracy +3.8 [-0.9, +8.7], macro-F1 +7.9 [+3.2, +12.7]
+ResNet+entropy - ResNet: accuracy +1.1 [-0.5, +2.9], balanced accuracy +1.8 [-1.0, +4.6], macro-F1 +2.2 [-0.6, +5.1]
+... figure saved: ../results/ex4_resnet/entropy_sampling/recall_comparison.png

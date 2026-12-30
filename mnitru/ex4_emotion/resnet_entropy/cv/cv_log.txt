@@ -1,0 +1,77 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798631444.751221   22156 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798631446.691572   22156 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+=== fold 1/5: 721 train, 181 test samples
+class weights: Neutral 0.56, Anger 2.03, Disgust 1.78, Fear 2.72, Happiness 1.65, Sadness 2.56, Surprise 1.49
+E0000 00:00:1798631544.290527   19692 util.cc:131] oneDNN supports DT_HALF only on platforms with AVX-512. Falling back to the default Eigen-based implementation if present.
+class weights: Neutral 0.56, Anger 2.02, Disgust 1.77, Fear 2.71, Happiness 1.64, Sadness 2.47, Surprise 1.50
+class weights: Neutral 0.56, Anger 2.01, Disgust 1.77, Fear 2.70, Happiness 1.61, Sadness 2.54, Surprise 1.49
+WARNING:tensorflow:5 out of the last 13 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x000002169AFB1760> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+class weights: Neutral 0.56, Anger 2.03, Disgust 1.76, Fear 2.72, Happiness 1.64, Sadness 2.55, Surprise 1.49
+WARNING:tensorflow:5 out of the last 13 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x000002169B0E2E80> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+class entropy (bits): Neutral 0.07, Anger 0.28, Disgust 0.09, Fear 0.32, Happiness 0.02, Sadness 0.33, Surprise 0.06
+class weights: Neutral 0.56, Anger 2.02, Disgust 1.75, Fear 2.69, Happiness 1.65, Sadness 2.48, Surprise 1.49
+class weights: Neutral 0.56, Anger 2.02, Disgust 1.77, Fear 2.71, Happiness 1.64, Sadness 2.53, Surprise 1.49
+    fold accuracy 0.950, balanced 0.932
+=== fold 2/5: 723 train, 179 test samples
+class weights: Neutral 0.56, Anger 2.02, Disgust 1.75, Fear 2.71, Happiness 1.64, Sadness 2.55, Surprise 1.47
+class weights: Neutral 0.56, Anger 1.99, Disgust 1.75, Fear 2.71, Happiness 1.60, Sadness 2.55, Surprise 1.49
+class weights: Neutral 0.56, Anger 2.06, Disgust 1.75, Fear 2.72, Happiness 1.64, Sadness 2.55, Surprise 1.49
+class weights: Neutral 0.56, Anger 2.02, Disgust 1.75, Fear 2.71, Happiness 1.66, Sadness 2.48, Surprise 1.49
+class entropy (bits): Neutral 0.09, Anger 0.32, Disgust 0.13, Fear 0.37, Happiness 0.01, Sadness 0.49, Surprise 0.02
+class weights: Neutral 0.56, Anger 2.02, Disgust 1.75, Fear 2.69, Happiness 1.65, Sadness 2.48, Surprise 1.48
+class weights: Neutral 0.56, Anger 2.02, Disgust 1.75, Fear 2.71, Happiness 1.64, Sadness 2.53, Surprise 1.48
+    fold accuracy 0.978, balanced 0.911
+=== fold 3/5: 721 train, 181 test samples
+class weights: Neutral 0.56, Anger 2.06, Disgust 1.78, Fear 2.72, Happiness 1.64, Sadness 2.55, Surprise 1.50
+class weights: Neutral 0.56, Anger 2.03, Disgust 1.75, Fear 2.72, Happiness 1.64, Sadness 2.63, Surprise 1.47
+class weights: Neutral 0.56, Anger 2.02, Disgust 1.78, Fear 2.71, Happiness 1.62, Sadness 2.55, Surprise 1.50
+class weights: Neutral 0.56, Anger 1.99, Disgust 1.78, Fear 2.72, Happiness 1.64, Sadness 2.63, Surprise 1.50
+class entropy (bits): Neutral 0.06, Anger 0.36, Disgust 0.04, Fear 0.29, Happiness 0.01, Sadness 0.26, Surprise 0.01
+class weights: Neutral 0.56, Anger 2.02, Disgust 1.78, Fear 2.69, Happiness 1.64, Sadness 2.61, Surprise 1.50
+class weights: Neutral 0.56, Anger 2.02, Disgust 1.77, Fear 2.72, Happiness 1.64, Sadness 2.59, Surprise 1.50
+    fold accuracy 0.956, balanced 0.880
+=== fold 4/5: 721 train, 181 test samples
+class weights: Neutral 0.56, Anger 2.02, Disgust 1.78, Fear 2.72, Happiness 1.62, Sadness 2.63, Surprise 1.50
+class weights: Neutral 0.56, Anger 2.02, Disgust 1.80, Fear 2.71, Happiness 1.60, Sadness 2.55, Surprise 1.49
+class weights: Neutral 0.56, Anger 2.02, Disgust 1.75, Fear 2.71, Happiness 1.62, Sadness 2.55, Surprise 1.50
+class weights: Neutral 0.56, Anger 2.03, Disgust 1.75, Fear 2.72, Happiness 1.64, Sadness 2.63, Surprise 1.49
+class entropy (bits): Neutral 0.06, Anger 0.23, Disgust 0.13, Fear 0.31, Happiness 0.00, Sadness 0.54, Surprise 0.04
+class weights: Neutral 0.56, Anger 2.02, Disgust 1.75, Fear 2.77, Happiness 1.62, Sadness 2.61, Surprise 1.50
+class weights: Neutral 0.56, Anger 2.02, Disgust 1.77, Fear 2.71, Happiness 1.62, Sadness 2.59, Surprise 1.49
+    fold accuracy 0.978, balanced 0.968
+=== fold 5/5: 722 train, 180 test samples
+class weights: Neutral 0.56, Anger 2.03, Disgust 1.78, Fear 2.72, Happiness 1.62, Sadness 2.63, Surprise 1.49
+class weights: Neutral 0.56, Anger 2.03, Disgust 1.75, Fear 2.72, Happiness 1.64, Sadness 2.63, Surprise 1.47
+class weights: Neutral 0.56, Anger 2.02, Disgust 1.78, Fear 2.71, Happiness 1.64, Sadness 2.55, Surprise 1.49
+class weights: Neutral 0.56, Anger 2.03, Disgust 1.78, Fear 2.72, Happiness 1.64, Sadness 2.55, Surprise 1.49
+class entropy (bits): Neutral 0.09, Anger 0.38, Disgust 0.04, Fear 0.21, Happiness 0.01, Sadness 0.25, Surprise 0.02
+class weights: Neutral 0.56, Anger 2.03, Disgust 1.78, Fear 2.78, Happiness 1.64, Sadness 2.62, Surprise 1.49
+class weights: Neutral 0.56, Anger 2.03, Disgust 1.77, Fear 2.72, Happiness 1.64, Sadness 2.59, Surprise 1.48
+    fold accuracy 0.956, balanced 0.866
+Subject-independent 5-fold cross-validation: 902 samples
+accuracy = 0.963   balanced accuracy (mean recall per class) = 0.911
+confusion matrix (rows = actual, columns = predicted): Neutral, Anger, Disgust, Fear, Happiness, Sadness, Surprise
+    Neutral   582     5     0     2     3     1     0
+      Anger     3    37     2     0     0     3     0
+    Disgust     1     1    57     0     0     0     0
+       Fear     2     0     0    23     0     0     0
+  Happiness     0     0     0     0    69     0     0
+    Sadness     3     4     0     1     0    20     0
+   Surprise     2     0     0     0     0     0    81
+              precision    recall  f1-score   support
+
+     Neutral      0.981     0.981     0.981       593
+       Anger      0.787     0.822     0.804        45
+     Disgust      0.966     0.966     0.966        59
+        Fear      0.885     0.920     0.902        25
+   Happiness      0.958     1.000     0.979        69
+     Sadness      0.833     0.714     0.769        28
+    Surprise      1.000     0.976     0.988        83
+
+    accuracy                          0.963       902
+   macro avg      0.916     0.911     0.913       902
+weighted avg      0.963     0.963     0.963       902
+
+... figure saved: results\ex4_resnet\entropy_sampling\cnn_emotion_01.png

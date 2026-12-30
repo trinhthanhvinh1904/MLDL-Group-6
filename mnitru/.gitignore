@@ -1,0 +1,14 @@
+# environment
+.venv/
+__pycache__/
+
+# dataset, and files built from it that contain faces or let faces be rebuilt
+/cohn-kanade-organised/
+*.npy
+*.model
+*.tab
+aligned_faces.png
+augmented_faces.png
+
+# output of new runs
+/results/

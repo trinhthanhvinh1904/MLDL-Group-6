@@ -1,0 +1,14 @@
+Subject-independent 5-fold cross-validation: 920 samples
+accuracy = 0.941   balanced accuracy (mean recall per class) = 0.939
+confusion matrix (rows = actual, columns = predicted): Male, Female
+    Male   281    20
+  Female    34   585
+              precision    recall  f1-score   support
+
+        Male      0.892     0.934     0.912       301
+      Female      0.967     0.945     0.956       619
+
+    accuracy                          0.941       920
+   macro avg      0.930     0.939     0.934       920
+weighted avg      0.942     0.941     0.942       920
+

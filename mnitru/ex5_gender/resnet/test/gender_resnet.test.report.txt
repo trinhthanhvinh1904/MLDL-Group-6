@@ -1,0 +1,14 @@
+Test set (subjects never seen in training): 230 samples
+accuracy = 0.896   balanced accuracy (mean recall per class) = 0.892
+confusion matrix (rows = actual, columns = predicted): Male, Female
+    Male    67     9
+  Female    15   139
+              precision    recall  f1-score   support
+
+        Male      0.817     0.882     0.848        76
+      Female      0.939     0.903     0.921       154
+
+    accuracy                          0.896       230
+   macro avg      0.878     0.892     0.884       230
+weighted avg      0.899     0.896     0.897       230
+

@@ -1,0 +1,78 @@
+Orange 3.41.0 - 902 samples after removing "???", 187 features, 123 subjects
+class counts: Anger 45, Disgust 59, Fear 25, Happiness 69, Neutral 593, Sadness 28, Surprise 83
+trivial baseline "always Neutral": accuracy 0.657, balanced accuracy 0.143
+==============================================================================
+Workflow settings: linear SVM C=1, max_iter=100, stratified 2-fold CV (random split)
+accuracy (CA) = 0.938   balanced accuracy (mean recall per class) = 0.809
+confusion matrix (rows = actual, columns = predicted): Anger, Disgust, Fear, Happiness, Neutral, Sadness, Surprise
+      Anger    35     0     0     0    10     0     0
+    Disgust     3    47     0     0     9     0     0
+       Fear     0     0    19     2     4     0     0
+  Happiness     0     0     2    65     2     0     0
+    Neutral     0     0     0     0   590     2     1
+    Sadness     0     1     1     0    12    13     1
+   Surprise     0     0     1     0     5     0    77
+              precision    recall  f1-score   support
+
+       Anger      0.921     0.778     0.843        45
+     Disgust      0.979     0.797     0.879        59
+        Fear      0.826     0.760     0.792        25
+   Happiness      0.970     0.942     0.956        69
+     Neutral      0.934     0.995     0.963       593
+     Sadness      0.867     0.464     0.605        28
+    Surprise      0.975     0.928     0.951        83
+
+    accuracy                          0.938       902
+   macro avg      0.924     0.809     0.855       902
+weighted avg      0.937     0.938     0.934       902
+
+==============================================================================
+Same SVM, stratified 5-fold CV (random split)
+accuracy (CA) = 0.958   balanced accuracy (mean recall per class) = 0.870
+confusion matrix (rows = actual, columns = predicted): Anger, Disgust, Fear, Happiness, Neutral, Sadness, Surprise
+      Anger    36     0     0     0     8     1     0
+    Disgust     1    53     0     0     5     0     0
+       Fear     0     0    19     3     3     0     0
+  Happiness     0     0     1    68     0     0     0
+    Neutral     0     1     0     0   588     3     1
+    Sadness     0     1     0     0     8    19     0
+   Surprise     0     0     0     0     2     0    81
+              precision    recall  f1-score   support
+
+       Anger      0.973     0.800     0.878        45
+     Disgust      0.964     0.898     0.930        59
+        Fear      0.950     0.760     0.844        25
+   Happiness      0.958     0.986     0.971        69
+     Neutral      0.958     0.992     0.974       593
+     Sadness      0.826     0.679     0.745        28
+    Surprise      0.988     0.976     0.982        83
+
+    accuracy                          0.958       902
+   macro avg      0.945     0.870     0.904       902
+weighted avg      0.957     0.958     0.956       902
+
+==============================================================================
+Same SVM, subject-independent 5-fold CV (no subject in both train and test)
+accuracy (CA) = 0.959   balanced accuracy (mean recall per class) = 0.882
+confusion matrix (rows = actual, columns = predicted): Anger, Disgust, Fear, Happiness, Neutral, Sadness, Surprise
+      Anger    38     0     0     0     6     1     0
+    Disgust     0    56     0     0     3     0     0
+       Fear     0     0    18     2     3     2     0
+  Happiness     0     0     1    68     0     0     0
+    Neutral     1     2     0     0   584     5     1
+    Sadness     0     0     0     0     8    20     0
+   Surprise     0     0     0     0     2     0    81
+              precision    recall  f1-score   support
+
+       Anger      0.974     0.844     0.905        45
+     Disgust      0.966     0.949     0.957        59
+        Fear      0.947     0.720     0.818        25
+   Happiness      0.971     0.986     0.978        69
+     Neutral      0.964     0.985     0.974       593
+     Sadness      0.714     0.714     0.714        28
+    Surprise      0.988     0.976     0.982        83
+
+    accuracy                          0.959       902
+   macro avg      0.932     0.882     0.904       902
+weighted avg      0.959     0.959     0.958       902
+

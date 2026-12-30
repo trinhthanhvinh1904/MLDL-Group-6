@@ -1,0 +1,472 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798633048.375822   15596 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798633050.364678   15596 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Loading and aligning faces...
+Found 902 samples from 123 subjects
+Neutral 593, Anger 45, Disgust 59, Fear 25, Happiness 69, Sadness 28, Surprise 83
+Training Set: 676 samples, 93 subjects
+Test Set: 226 samples, 30 subjects
+Loading training data...
+Neutral 445, Anger 34, Disgust 45, Fear 19, Happiness 52, Sadness 20, Surprise 61
+class weights: Neutral 0.56, Anger 2.04, Disgust 1.75, Fear 2.72, Happiness 1.63, Sadness 2.63, Surprise 1.50
+E0000 00:00:1798633128.381536   20476 util.cc:131] oneDNN supports DT_HALF only on platforms with AVX-512. Falling back to the default Eigen-based implementation if present.
+class weights: Neutral 0.56, Anger 2.04, Disgust 1.77, Fear 2.72, Happiness 1.63, Sadness 2.63, Surprise 1.52
+class weights: Neutral 0.56, Anger 2.00, Disgust 1.75, Fear 2.72, Happiness 1.63, Sadness 2.63, Surprise 1.50
+WARNING:tensorflow:5 out of the last 13 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x000002B529CC3560> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+class weights: Neutral 0.56, Anger 1.99, Disgust 1.74, Fear 2.63, Happiness 1.63, Sadness 2.63, Surprise 1.50
+WARNING:tensorflow:5 out of the last 13 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x000002B529C73F60> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+class entropy (bits): Neutral 0.04, Anger 0.23, Disgust 0.13, Fear 0.36, Happiness 0.00, Sadness 0.42, Surprise 0.02
+class weights: Neutral 0.56, Anger 2.03, Disgust 1.77, Fear 2.78, Happiness 1.64, Sadness 2.69, Surprise 1.49
+Epoch 1/100
+9/9 - 1s - 95ms/step - accuracy: 0.2865 - loss: 4.4644 - val_accuracy: 0.5088 - val_loss: 1.5959
+Epoch 2/100
+9/9 - 0s - 12ms/step - accuracy: 0.4217 - loss: 3.1409 - val_accuracy: 0.3860 - val_loss: 1.6471
+Epoch 3/100
+9/9 - 0s - 11ms/step - accuracy: 0.5267 - loss: 2.0074 - val_accuracy: 0.6842 - val_loss: 0.9500
+Epoch 4/100
+9/9 - 0s - 11ms/step - accuracy: 0.6512 - loss: 1.7524 - val_accuracy: 0.7895 - val_loss: 0.7807
+Epoch 5/100
+9/9 - 0s - 11ms/step - accuracy: 0.6957 - loss: 1.4224 - val_accuracy: 0.7456 - val_loss: 0.9035
+Epoch 6/100
+9/9 - 0s - 11ms/step - accuracy: 0.7633 - loss: 0.9781 - val_accuracy: 0.8596 - val_loss: 0.6183
+Epoch 7/100
+9/9 - 0s - 11ms/step - accuracy: 0.7954 - loss: 0.9453 - val_accuracy: 0.8772 - val_loss: 0.5896
+Epoch 8/100
+9/9 - 0s - 11ms/step - accuracy: 0.8096 - loss: 0.7650 - val_accuracy: 0.9123 - val_loss: 0.5455
+Epoch 9/100
+9/9 - 0s - 11ms/step - accuracy: 0.8577 - loss: 0.7354 - val_accuracy: 0.9123 - val_loss: 0.5109
+Epoch 10/100
+9/9 - 0s - 11ms/step - accuracy: 0.8416 - loss: 0.8034 - val_accuracy: 0.9035 - val_loss: 0.5031
+Epoch 11/100
+9/9 - 0s - 11ms/step - accuracy: 0.8897 - loss: 0.5272 - val_accuracy: 0.8947 - val_loss: 0.4751
+Epoch 12/100
+9/9 - 0s - 11ms/step - accuracy: 0.8826 - loss: 0.5233 - val_accuracy: 0.9211 - val_loss: 0.4408
+Epoch 13/100
+9/9 - 0s - 11ms/step - accuracy: 0.8986 - loss: 0.5632 - val_accuracy: 0.9474 - val_loss: 0.3952
+Epoch 14/100
+9/9 - 0s - 11ms/step - accuracy: 0.9057 - loss: 0.5137 - val_accuracy: 0.9474 - val_loss: 0.3988
+Epoch 15/100
+9/9 - 0s - 11ms/step - accuracy: 0.9235 - loss: 0.3590 - val_accuracy: 0.9298 - val_loss: 0.4124
+Epoch 16/100
+9/9 - 0s - 11ms/step - accuracy: 0.9324 - loss: 0.4159 - val_accuracy: 0.9561 - val_loss: 0.4088
+Epoch 17/100
+9/9 - 0s - 11ms/step - accuracy: 0.9288 - loss: 0.4258 - val_accuracy: 0.8947 - val_loss: 0.4774
+Epoch 18/100
+9/9 - 0s - 11ms/step - accuracy: 0.8879 - loss: 0.4329 - val_accuracy: 0.9211 - val_loss: 0.4318
+Epoch 19/100
+9/9 - 0s - 11ms/step - accuracy: 0.9484 - loss: 0.3141 - val_accuracy: 0.9298 - val_loss: 0.4279
+Epoch 20/100
+9/9 - 0s - 11ms/step - accuracy: 0.9164 - loss: 0.3394 - val_accuracy: 0.9386 - val_loss: 0.4219
+Epoch 21/100
+9/9 - 0s - 11ms/step - accuracy: 0.9217 - loss: 0.4983 - val_accuracy: 0.9035 - val_loss: 0.4422
+Epoch 22/100
+9/9 - 0s - 11ms/step - accuracy: 0.9235 - loss: 0.3224 - val_accuracy: 0.9298 - val_loss: 0.3966
+Epoch 23/100
+9/9 - 0s - 11ms/step - accuracy: 0.9502 - loss: 0.3372 - val_accuracy: 0.9561 - val_loss: 0.4030
+Epoch 24/100
+9/9 - 0s - 11ms/step - accuracy: 0.9359 - loss: 0.3564 - val_accuracy: 0.9298 - val_loss: 0.4042
+Epoch 25/100
+9/9 - 0s - 11ms/step - accuracy: 0.9537 - loss: 0.2699 - val_accuracy: 0.9298 - val_loss: 0.3962
+Epoch 26/100
+9/9 - 0s - 11ms/step - accuracy: 0.9573 - loss: 0.3007 - val_accuracy: 0.9474 - val_loss: 0.3913
+Epoch 27/100
+9/9 - 0s - 11ms/step - accuracy: 0.9537 - loss: 0.3058 - val_accuracy: 0.9649 - val_loss: 0.3696
+Epoch 28/100
+9/9 - 0s - 11ms/step - accuracy: 0.9644 - loss: 0.2475 - val_accuracy: 0.9561 - val_loss: 0.3617
+Epoch 29/100
+9/9 - 0s - 11ms/step - accuracy: 0.9609 - loss: 0.3025 - val_accuracy: 0.9561 - val_loss: 0.3657
+Epoch 30/100
+9/9 - 0s - 11ms/step - accuracy: 0.9573 - loss: 0.2508 - val_accuracy: 0.9561 - val_loss: 0.3672
+Epoch 31/100
+9/9 - 0s - 11ms/step - accuracy: 0.9733 - loss: 0.2585 - val_accuracy: 0.9561 - val_loss: 0.3688
+Epoch 32/100
+9/9 - 0s - 11ms/step - accuracy: 0.9537 - loss: 0.2765 - val_accuracy: 0.9561 - val_loss: 0.3596
+Epoch 33/100
+9/9 - 0s - 11ms/step - accuracy: 0.9769 - loss: 0.1961 - val_accuracy: 0.9649 - val_loss: 0.3603
+Epoch 34/100
+9/9 - 0s - 11ms/step - accuracy: 0.9751 - loss: 0.2104 - val_accuracy: 0.9561 - val_loss: 0.3662
+Epoch 35/100
+9/9 - 0s - 11ms/step - accuracy: 0.9893 - loss: 0.2096 - val_accuracy: 0.9561 - val_loss: 0.3578
+Epoch 36/100
+9/9 - 0s - 11ms/step - accuracy: 0.9769 - loss: 0.1966 - val_accuracy: 0.9561 - val_loss: 0.3552
+Epoch 37/100
+9/9 - 0s - 11ms/step - accuracy: 0.9786 - loss: 0.2234 - val_accuracy: 0.9649 - val_loss: 0.3619
+Epoch 38/100
+9/9 - 0s - 11ms/step - accuracy: 0.9644 - loss: 0.2277 - val_accuracy: 0.9561 - val_loss: 0.3752
+Epoch 39/100
+9/9 - 0s - 11ms/step - accuracy: 0.9698 - loss: 0.2342 - val_accuracy: 0.9474 - val_loss: 0.3846
+Epoch 40/100
+9/9 - 0s - 11ms/step - accuracy: 0.9804 - loss: 0.2091 - val_accuracy: 0.9561 - val_loss: 0.3806
+Epoch 41/100
+9/9 - 0s - 11ms/step - accuracy: 0.9875 - loss: 0.2310 - val_accuracy: 0.9649 - val_loss: 0.3671
+Epoch 42/100
+9/9 - 0s - 11ms/step - accuracy: 0.9644 - loss: 0.1964 - val_accuracy: 0.9561 - val_loss: 0.3682
+Epoch 43/100
+9/9 - 0s - 12ms/step - accuracy: 0.9786 - loss: 0.1806 - val_accuracy: 0.9474 - val_loss: 0.3791
+Epoch 44/100
+9/9 - 0s - 12ms/step - accuracy: 0.9840 - loss: 0.1944 - val_accuracy: 0.9474 - val_loss: 0.3820
+Epoch 45/100
+9/9 - 0s - 11ms/step - accuracy: 0.9751 - loss: 0.2303 - val_accuracy: 0.9561 - val_loss: 0.3659
+Epoch 46/100
+9/9 - 0s - 11ms/step - accuracy: 0.9786 - loss: 0.1854 - val_accuracy: 0.9561 - val_loss: 0.3676
+Epoch 47/100
+9/9 - 0s - 11ms/step - accuracy: 0.9751 - loss: 0.1923 - val_accuracy: 0.9561 - val_loss: 0.3698
+Epoch 48/100
+9/9 - 0s - 11ms/step - accuracy: 0.9840 - loss: 0.2068 - val_accuracy: 0.9649 - val_loss: 0.3624
+Epoch 49/100
+9/9 - 0s - 11ms/step - accuracy: 0.9804 - loss: 0.2126 - val_accuracy: 0.9561 - val_loss: 0.3709
+Epoch 50/100
+9/9 - 0s - 11ms/step - accuracy: 0.9822 - loss: 0.1813 - val_accuracy: 0.9561 - val_loss: 0.3902
+Epoch 51/100
+9/9 - 0s - 11ms/step - accuracy: 0.9875 - loss: 0.1829 - val_accuracy: 0.9561 - val_loss: 0.3852
+Epoch 52/100
+9/9 - 0s - 11ms/step - accuracy: 0.9733 - loss: 0.2117 - val_accuracy: 0.9561 - val_loss: 0.3878
+Epoch 53/100
+9/9 - 0s - 11ms/step - accuracy: 0.9786 - loss: 0.1833 - val_accuracy: 0.9474 - val_loss: 0.3977
+Epoch 54/100
+9/9 - 0s - 11ms/step - accuracy: 0.9893 - loss: 0.1888 - val_accuracy: 0.9561 - val_loss: 0.3779
+Epoch 55/100
+9/9 - 0s - 11ms/step - accuracy: 0.9822 - loss: 0.1989 - val_accuracy: 0.9561 - val_loss: 0.3657
+Epoch 56/100
+9/9 - 0s - 11ms/step - accuracy: 0.9751 - loss: 0.1866 - val_accuracy: 0.9474 - val_loss: 0.3712
+Epoch 57/100
+9/9 - 0s - 11ms/step - accuracy: 0.9911 - loss: 0.1765 - val_accuracy: 0.9561 - val_loss: 0.3714
+Epoch 58/100
+9/9 - 0s - 11ms/step - accuracy: 0.9893 - loss: 0.1699 - val_accuracy: 0.9649 - val_loss: 0.3673
+Epoch 59/100
+9/9 - 0s - 11ms/step - accuracy: 0.9733 - loss: 0.1865 - val_accuracy: 0.9649 - val_loss: 0.3720
+Epoch 60/100
+9/9 - 0s - 11ms/step - accuracy: 0.9840 - loss: 0.1805 - val_accuracy: 0.9649 - val_loss: 0.3829
+Epoch 61/100
+9/9 - 0s - 11ms/step - accuracy: 0.9893 - loss: 0.1717 - val_accuracy: 0.9649 - val_loss: 0.3864
+Epoch 62/100
+9/9 - 0s - 11ms/step - accuracy: 0.9893 - loss: 0.1840 - val_accuracy: 0.9561 - val_loss: 0.3748
+Epoch 63/100
+9/9 - 0s - 11ms/step - accuracy: 0.9840 - loss: 0.1849 - val_accuracy: 0.9649 - val_loss: 0.3567
+Epoch 64/100
+9/9 - 0s - 11ms/step - accuracy: 0.9733 - loss: 0.1919 - val_accuracy: 0.9649 - val_loss: 0.3551
+Epoch 65/100
+9/9 - 0s - 11ms/step - accuracy: 0.9786 - loss: 0.1805 - val_accuracy: 0.9561 - val_loss: 0.3764
+Epoch 66/100
+9/9 - 0s - 11ms/step - accuracy: 0.9911 - loss: 0.1727 - val_accuracy: 0.9561 - val_loss: 0.3961
+Epoch 67/100
+9/9 - 0s - 11ms/step - accuracy: 0.9858 - loss: 0.1907 - val_accuracy: 0.9561 - val_loss: 0.4004
+Epoch 68/100
+9/9 - 0s - 11ms/step - accuracy: 0.9858 - loss: 0.1574 - val_accuracy: 0.9561 - val_loss: 0.3978
+Epoch 69/100
+9/9 - 0s - 11ms/step - accuracy: 0.9929 - loss: 0.1720 - val_accuracy: 0.9561 - val_loss: 0.3862
+Epoch 70/100
+9/9 - 0s - 11ms/step - accuracy: 0.9840 - loss: 0.1759 - val_accuracy: 0.9474 - val_loss: 0.3889
+Epoch 71/100
+9/9 - 0s - 11ms/step - accuracy: 0.9929 - loss: 0.1660 - val_accuracy: 0.9649 - val_loss: 0.3925
+Epoch 72/100
+9/9 - 0s - 11ms/step - accuracy: 0.9964 - loss: 0.1611 - val_accuracy: 0.9649 - val_loss: 0.3857
+Epoch 73/100
+9/9 - 0s - 11ms/step - accuracy: 0.9893 - loss: 0.1594 - val_accuracy: 0.9561 - val_loss: 0.3938
+Epoch 74/100
+9/9 - 0s - 11ms/step - accuracy: 0.9947 - loss: 0.1594 - val_accuracy: 0.9561 - val_loss: 0.3966
+Epoch 75/100
+9/9 - 0s - 11ms/step - accuracy: 0.9893 - loss: 0.1692 - val_accuracy: 0.9561 - val_loss: 0.3805
+Epoch 76/100
+9/9 - 0s - 12ms/step - accuracy: 0.9858 - loss: 0.1687 - val_accuracy: 0.9649 - val_loss: 0.3754
+Epoch 77/100
+9/9 - 0s - 11ms/step - accuracy: 0.9875 - loss: 0.1736 - val_accuracy: 0.9649 - val_loss: 0.3595
+Epoch 78/100
+9/9 - 0s - 11ms/step - accuracy: 0.9822 - loss: 0.1647 - val_accuracy: 0.9561 - val_loss: 0.3661
+Epoch 79/100
+9/9 - 0s - 11ms/step - accuracy: 0.9964 - loss: 0.1605 - val_accuracy: 0.9649 - val_loss: 0.3745
+Epoch 80/100
+9/9 - 0s - 11ms/step - accuracy: 0.9911 - loss: 0.1542 - val_accuracy: 0.9649 - val_loss: 0.3834
+Epoch 81/100
+9/9 - 0s - 11ms/step - accuracy: 0.9875 - loss: 0.1565 - val_accuracy: 0.9474 - val_loss: 0.4017
+Epoch 82/100
+9/9 - 0s - 11ms/step - accuracy: 0.9929 - loss: 0.1540 - val_accuracy: 0.9474 - val_loss: 0.4036
+Epoch 83/100
+9/9 - 0s - 11ms/step - accuracy: 0.9840 - loss: 0.1789 - val_accuracy: 0.9649 - val_loss: 0.3983
+Epoch 84/100
+9/9 - 0s - 11ms/step - accuracy: 0.9929 - loss: 0.1484 - val_accuracy: 0.9561 - val_loss: 0.4024
+Epoch 85/100
+9/9 - 0s - 11ms/step - accuracy: 0.9947 - loss: 0.1611 - val_accuracy: 0.9474 - val_loss: 0.4253
+Epoch 86/100
+9/9 - 0s - 12ms/step - accuracy: 0.9875 - loss: 0.1954 - val_accuracy: 0.9386 - val_loss: 0.4292
+Epoch 87/100
+9/9 - 0s - 11ms/step - accuracy: 0.9875 - loss: 0.1594 - val_accuracy: 0.9561 - val_loss: 0.4028
+Epoch 88/100
+9/9 - 0s - 11ms/step - accuracy: 0.9840 - loss: 0.1654 - val_accuracy: 0.9474 - val_loss: 0.3993
+Epoch 89/100
+9/9 - 0s - 11ms/step - accuracy: 0.9911 - loss: 0.1631 - val_accuracy: 0.9386 - val_loss: 0.4124
+Epoch 90/100
+9/9 - 0s - 11ms/step - accuracy: 0.9929 - loss: 0.1591 - val_accuracy: 0.9474 - val_loss: 0.4122
+Epoch 91/100
+9/9 - 0s - 11ms/step - accuracy: 1.0000 - loss: 0.1407 - val_accuracy: 0.9474 - val_loss: 0.3990
+Epoch 92/100
+9/9 - 0s - 11ms/step - accuracy: 0.9875 - loss: 0.1871 - val_accuracy: 0.9386 - val_loss: 0.3897
+Epoch 93/100
+9/9 - 0s - 11ms/step - accuracy: 0.9911 - loss: 0.1577 - val_accuracy: 0.9474 - val_loss: 0.3963
+Epoch 94/100
+9/9 - 0s - 11ms/step - accuracy: 0.9982 - loss: 0.1416 - val_accuracy: 0.9474 - val_loss: 0.4017
+Epoch 95/100
+9/9 - 0s - 11ms/step - accuracy: 0.9893 - loss: 0.1746 - val_accuracy: 0.9561 - val_loss: 0.3795
+Epoch 96/100
+9/9 - 0s - 11ms/step - accuracy: 0.9893 - loss: 0.1518 - val_accuracy: 0.9561 - val_loss: 0.3763
+Epoch 97/100
+9/9 - 0s - 11ms/step - accuracy: 0.9858 - loss: 0.1571 - val_accuracy: 0.9561 - val_loss: 0.3737
+Epoch 98/100
+9/9 - 0s - 11ms/step - accuracy: 0.9893 - loss: 0.1489 - val_accuracy: 0.9561 - val_loss: 0.3640
+Epoch 99/100
+9/9 - 0s - 11ms/step - accuracy: 0.9911 - loss: 0.1518 - val_accuracy: 0.9474 - val_loss: 0.3721
+Epoch 100/100
+9/9 - 0s - 11ms/step - accuracy: 0.9947 - loss: 0.1455 - val_accuracy: 0.9561 - val_loss: 0.3777
+class weights: Neutral 0.56, Anger 2.02, Disgust 1.75, Fear 2.70, Happiness 1.63, Sadness 2.63, Surprise 1.51
+Epoch 1/100
+11/11 - 1s - 59ms/step - accuracy: 0.2692 - loss: 4.3327
+Epoch 2/100
+11/11 - 0s - 7ms/step - accuracy: 0.4571 - loss: 2.7717
+Epoch 3/100
+11/11 - 0s - 7ms/step - accuracy: 0.5932 - loss: 1.9417
+Epoch 4/100
+11/11 - 0s - 7ms/step - accuracy: 0.6627 - loss: 1.6332
+Epoch 5/100
+11/11 - 0s - 7ms/step - accuracy: 0.7766 - loss: 0.9798
+Epoch 6/100
+11/11 - 0s - 7ms/step - accuracy: 0.7959 - loss: 0.9531
+Epoch 7/100
+11/11 - 0s - 7ms/step - accuracy: 0.8210 - loss: 0.9062
+Epoch 8/100
+11/11 - 0s - 7ms/step - accuracy: 0.8121 - loss: 0.8446
+Epoch 9/100
+11/11 - 0s - 7ms/step - accuracy: 0.8521 - loss: 0.6582
+Epoch 10/100
+11/11 - 0s - 7ms/step - accuracy: 0.8861 - loss: 0.6037
+Epoch 11/100
+11/11 - 0s - 7ms/step - accuracy: 0.8831 - loss: 0.6047
+Epoch 12/100
+11/11 - 0s - 7ms/step - accuracy: 0.9009 - loss: 0.4774
+Epoch 13/100
+11/11 - 0s - 7ms/step - accuracy: 0.9038 - loss: 0.5346
+Epoch 14/100
+11/11 - 0s - 7ms/step - accuracy: 0.9127 - loss: 0.4433
+Epoch 15/100
+11/11 - 0s - 7ms/step - accuracy: 0.9246 - loss: 0.4117
+Epoch 16/100
+11/11 - 0s - 7ms/step - accuracy: 0.9024 - loss: 0.4866
+Epoch 17/100
+11/11 - 0s - 7ms/step - accuracy: 0.9231 - loss: 0.3666
+Epoch 18/100
+11/11 - 0s - 7ms/step - accuracy: 0.9423 - loss: 0.3280
+Epoch 19/100
+11/11 - 0s - 7ms/step - accuracy: 0.9438 - loss: 0.3552
+Epoch 20/100
+11/11 - 0s - 7ms/step - accuracy: 0.9393 - loss: 0.3213
+Epoch 21/100
+11/11 - 0s - 7ms/step - accuracy: 0.9438 - loss: 0.3404
+Epoch 22/100
+11/11 - 0s - 7ms/step - accuracy: 0.9601 - loss: 0.2782
+Epoch 23/100
+11/11 - 0s - 7ms/step - accuracy: 0.9586 - loss: 0.2747
+Epoch 24/100
+11/11 - 0s - 7ms/step - accuracy: 0.9393 - loss: 0.3487
+Epoch 25/100
+11/11 - 0s - 7ms/step - accuracy: 0.9527 - loss: 0.3052
+Epoch 26/100
+11/11 - 0s - 7ms/step - accuracy: 0.9630 - loss: 0.2726
+Epoch 27/100
+11/11 - 0s - 7ms/step - accuracy: 0.9512 - loss: 0.3203
+Epoch 28/100
+11/11 - 0s - 7ms/step - accuracy: 0.9660 - loss: 0.2511
+Epoch 29/100
+11/11 - 0s - 7ms/step - accuracy: 0.9586 - loss: 0.2591
+Epoch 30/100
+11/11 - 0s - 7ms/step - accuracy: 0.9689 - loss: 0.2383
+Epoch 31/100
+11/11 - 0s - 7ms/step - accuracy: 0.9778 - loss: 0.2023
+Epoch 32/100
+11/11 - 0s - 7ms/step - accuracy: 0.9734 - loss: 0.2621
+Epoch 33/100
+11/11 - 0s - 7ms/step - accuracy: 0.9586 - loss: 0.2882
+Epoch 34/100
+11/11 - 0s - 7ms/step - accuracy: 0.9808 - loss: 0.2326
+Epoch 35/100
+11/11 - 0s - 7ms/step - accuracy: 0.9808 - loss: 0.2377
+Epoch 36/100
+11/11 - 0s - 7ms/step - accuracy: 0.9630 - loss: 0.2553
+Epoch 37/100
+11/11 - 0s - 7ms/step - accuracy: 0.9704 - loss: 0.2130
+Epoch 38/100
+11/11 - 0s - 7ms/step - accuracy: 0.9778 - loss: 0.2250
+Epoch 39/100
+11/11 - 0s - 7ms/step - accuracy: 0.9793 - loss: 0.1859
+Epoch 40/100
+11/11 - 0s - 7ms/step - accuracy: 0.9719 - loss: 0.2055
+Epoch 41/100
+11/11 - 0s - 7ms/step - accuracy: 0.9778 - loss: 0.1957
+Epoch 42/100
+11/11 - 0s - 7ms/step - accuracy: 0.9852 - loss: 0.2080
+Epoch 43/100
+11/11 - 0s - 7ms/step - accuracy: 0.9778 - loss: 0.1973
+Epoch 44/100
+11/11 - 0s - 7ms/step - accuracy: 0.9808 - loss: 0.1932
+Epoch 45/100
+11/11 - 0s - 7ms/step - accuracy: 0.9704 - loss: 0.2248
+Epoch 46/100
+11/11 - 0s - 7ms/step - accuracy: 0.9822 - loss: 0.1856
+Epoch 47/100
+11/11 - 0s - 7ms/step - accuracy: 0.9734 - loss: 0.2137
+Epoch 48/100
+11/11 - 0s - 7ms/step - accuracy: 0.9719 - loss: 0.2217
+Epoch 49/100
+11/11 - 0s - 7ms/step - accuracy: 0.9675 - loss: 0.2532
+Epoch 50/100
+11/11 - 0s - 7ms/step - accuracy: 0.9763 - loss: 0.2048
+Epoch 51/100
+11/11 - 0s - 7ms/step - accuracy: 0.9867 - loss: 0.1986
+Epoch 52/100
+11/11 - 0s - 7ms/step - accuracy: 0.9867 - loss: 0.2081
+Epoch 53/100
+11/11 - 0s - 7ms/step - accuracy: 0.9882 - loss: 0.1752
+Epoch 54/100
+11/11 - 0s - 7ms/step - accuracy: 0.9822 - loss: 0.1759
+Epoch 55/100
+11/11 - 0s - 7ms/step - accuracy: 0.9763 - loss: 0.2166
+Epoch 56/100
+11/11 - 0s - 7ms/step - accuracy: 0.9896 - loss: 0.1763
+Epoch 57/100
+11/11 - 0s - 7ms/step - accuracy: 0.9837 - loss: 0.1687
+Epoch 58/100
+11/11 - 0s - 7ms/step - accuracy: 0.9793 - loss: 0.1933
+Epoch 59/100
+11/11 - 0s - 7ms/step - accuracy: 0.9778 - loss: 0.1851
+Epoch 60/100
+11/11 - 0s - 7ms/step - accuracy: 0.9852 - loss: 0.1886
+Epoch 61/100
+11/11 - 0s - 7ms/step - accuracy: 0.9808 - loss: 0.1987
+Epoch 62/100
+11/11 - 0s - 7ms/step - accuracy: 0.9882 - loss: 0.1627
+Epoch 63/100
+11/11 - 0s - 7ms/step - accuracy: 0.9926 - loss: 0.1672
+Epoch 64/100
+11/11 - 0s - 7ms/step - accuracy: 0.9852 - loss: 0.1819
+Epoch 65/100
+11/11 - 0s - 7ms/step - accuracy: 0.9882 - loss: 0.1672
+Epoch 66/100
+11/11 - 0s - 7ms/step - accuracy: 0.9837 - loss: 0.1891
+Epoch 67/100
+11/11 - 0s - 7ms/step - accuracy: 0.9911 - loss: 0.1700
+Epoch 68/100
+11/11 - 0s - 7ms/step - accuracy: 0.9822 - loss: 0.1869
+Epoch 69/100
+11/11 - 0s - 7ms/step - accuracy: 0.9822 - loss: 0.1758
+Epoch 70/100
+11/11 - 0s - 7ms/step - accuracy: 0.9941 - loss: 0.1491
+Epoch 71/100
+11/11 - 0s - 7ms/step - accuracy: 0.9882 - loss: 0.1630
+Epoch 72/100
+11/11 - 0s - 7ms/step - accuracy: 0.9882 - loss: 0.1773
+Epoch 73/100
+11/11 - 0s - 7ms/step - accuracy: 0.9822 - loss: 0.2143
+Epoch 74/100
+11/11 - 0s - 7ms/step - accuracy: 0.9882 - loss: 0.1691
+Epoch 75/100
+11/11 - 0s - 7ms/step - accuracy: 0.9852 - loss: 0.1853
+Epoch 76/100
+11/11 - 0s - 7ms/step - accuracy: 0.9926 - loss: 0.1707
+Epoch 77/100
+11/11 - 0s - 7ms/step - accuracy: 0.9808 - loss: 0.2054
+Epoch 78/100
+11/11 - 0s - 7ms/step - accuracy: 0.9867 - loss: 0.1678
+Epoch 79/100
+11/11 - 0s - 7ms/step - accuracy: 0.9852 - loss: 0.1650
+Epoch 80/100
+11/11 - 0s - 7ms/step - accuracy: 0.9941 - loss: 0.1589
+Epoch 81/100
+11/11 - 0s - 7ms/step - accuracy: 0.9882 - loss: 0.1578
+Epoch 82/100
+11/11 - 0s - 7ms/step - accuracy: 0.9852 - loss: 0.1714
+Epoch 83/100
+11/11 - 0s - 7ms/step - accuracy: 0.9985 - loss: 0.1397
+Epoch 84/100
+11/11 - 0s - 7ms/step - accuracy: 0.9896 - loss: 0.1641
+Epoch 85/100
+11/11 - 0s - 7ms/step - accuracy: 0.9837 - loss: 0.1674
+Epoch 86/100
+11/11 - 0s - 7ms/step - accuracy: 0.9941 - loss: 0.1465
+Epoch 87/100
+11/11 - 0s - 7ms/step - accuracy: 1.0000 - loss: 0.1364
+Epoch 88/100
+11/11 - 0s - 7ms/step - accuracy: 0.9911 - loss: 0.1481
+Epoch 89/100
+11/11 - 0s - 7ms/step - accuracy: 0.9896 - loss: 0.1599
+Epoch 90/100
+11/11 - 0s - 7ms/step - accuracy: 0.9941 - loss: 0.1411
+Epoch 91/100
+11/11 - 0s - 7ms/step - accuracy: 0.9941 - loss: 0.1498
+Epoch 92/100
+11/11 - 0s - 7ms/step - accuracy: 0.9956 - loss: 0.1428
+Epoch 93/100
+11/11 - 0s - 7ms/step - accuracy: 0.9911 - loss: 0.1681
+Epoch 94/100
+11/11 - 0s - 7ms/step - accuracy: 0.9911 - loss: 0.1623
+Epoch 95/100
+11/11 - 0s - 7ms/step - accuracy: 0.9852 - loss: 0.1657
+Epoch 96/100
+11/11 - 0s - 7ms/step - accuracy: 0.9926 - loss: 0.1458
+Epoch 97/100
+11/11 - 0s - 7ms/step - accuracy: 0.9926 - loss: 0.1489
+Epoch 98/100
+11/11 - 0s - 7ms/step - accuracy: 0.9896 - loss: 0.1568
+Epoch 99/100
+11/11 - 0s - 7ms/step - accuracy: 0.9852 - loss: 0.1598
+Epoch 100/100
+11/11 - 0s - 7ms/step - accuracy: 0.9867 - loss: 0.1571
+Model: "emotion_resnet"
++--------------------------------------------------------------------------+
+| Layer (type)                    | Output Shape           |       Param # |
+|---------------------------------+------------------------+---------------|
+| input_layer_8 (InputLayer)      | (None, 160, 160, 1)    |             0 |
+|---------------------------------+------------------------+---------------|
+| backbone (Functional)           | (None, 5, 5, 1024)     |     8,573,440 |
+|---------------------------------+------------------------+---------------|
+| head (Functional)               | (None, 7)              |       128,008 |
++--------------------------------------------------------------------------+
+ Total params: 8,701,448 (33.19 MB)
+ Trainable params: 76,807 (300.03 KB)
+ Non-trainable params: 8,624,641 (32.90 MB)
+Saving model...
+Loading model...
+code\.venv\Lib\site-packages\keras\src\saving\saving_lib.py:841: UserWarning: Skipping variable loading for optimizer 'adam_6', because it has 10 variables whereas the saved optimizer has 2 variables. 
+  saveable.load_own_variables(store)
+Loading training history...
+... figure saved: results\ex4_resnet\entropy_sampling\figures\cnn_emotion_01.png
+... figure saved: results\ex4_resnet\entropy_sampling\figures\cnn_emotion_02.png
+Loading training data...
+Evaluating model on train data...
+accuracy: 100.00%
+code\.venv\Lib\site-packages\keras\src\saving\saving_lib.py:841: UserWarning: Skipping variable loading for optimizer 'adam_6', because it has 10 variables whereas the saved optimizer has 2 variables. 
+  saveable.load_own_variables(store)
+Loading test data...
+Test set (subjects never seen in training): 226 samples
+accuracy = 0.934   balanced accuracy (mean recall per class) = 0.854
+confusion matrix (rows = actual, columns = predicted): Neutral, Anger, Disgust, Fear, Happiness, Sadness, Surprise
+    Neutral   142     1     2     0     3     0     0
+      Anger     2     9     0     0     0     0     0
+    Disgust     0     0    14     0     0     0     0
+       Fear     2     0     0     4     0     0     0
+  Happiness     0     0     0     0    17     0     0
+    Sadness     1     2     0     0     0     5     0
+   Surprise     2     0     0     0     0     0    20
+              precision    recall  f1-score   support
+
+     Neutral      0.953     0.959     0.956       148
+       Anger      0.750     0.818     0.783        11
+     Disgust      0.875     1.000     0.933        14
+        Fear      1.000     0.667     0.800         6
+   Happiness      0.850     1.000     0.919        17
+     Sadness      1.000     0.625     0.769         8
+    Surprise      1.000     0.909     0.952        22
+
+    accuracy                          0.934       226
+   macro avg      0.918     0.854     0.873       226
+weighted avg      0.938     0.934     0.932       226
+
+... figure saved: results\ex4_resnet\entropy_sampling\figures\cnn_emotion_03.png

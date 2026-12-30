@@ -1,0 +1,6 @@
+920 photos, 123 subjects, 187 AAM parameters; photos: Male 301, Female 619
+always Female: accuracy 0.673, balanced accuracy 0.500
+AAM + linear SVM, 5-fold, subject split: accuracy 0.849, balanced accuracy 0.812
+  confusion matrix (rows = actual, columns = predicted) ['Male', 'Female']: [[212, 89], [50, 569]]
+AAM + linear SVM, 5-fold, random split: accuracy 0.978, balanced accuracy 0.975
+  confusion matrix (rows = actual, columns = predicted) ['Male', 'Female']: [[291, 10], [10, 609]]

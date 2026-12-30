@@ -1,0 +1,46 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798565653.616718    3944 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798565656.789086    3944 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:5 out of the last 13 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x0000021EE4AEBB00> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:5 out of the last 13 calls to <function Trainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x0000021ECE6D62A0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+=== fold 1/5: 721 train, 181 test samples
+class weights: Neutral 0.56, Anger 2.02, Disgust 1.75, Fear 2.69, Happiness 1.65, Sadness 2.48, Surprise 1.49
+    fold accuracy 0.917, balanced 0.835
+=== fold 2/5: 723 train, 179 test samples
+class weights: Neutral 0.56, Anger 2.02, Disgust 1.75, Fear 2.69, Happiness 1.65, Sadness 2.48, Surprise 1.48
+    fold accuracy 0.922, balanced 0.877
+=== fold 3/5: 721 train, 181 test samples
+class weights: Neutral 0.56, Anger 2.02, Disgust 1.78, Fear 2.69, Happiness 1.64, Sadness 2.61, Surprise 1.50
+    fold accuracy 0.950, balanced 0.839
+=== fold 4/5: 721 train, 181 test samples
+class weights: Neutral 0.56, Anger 2.02, Disgust 1.75, Fear 2.77, Happiness 1.62, Sadness 2.61, Surprise 1.50
+    fold accuracy 0.934, balanced 0.936
+=== fold 5/5: 722 train, 180 test samples
+class weights: Neutral 0.56, Anger 2.03, Disgust 1.78, Fear 2.78, Happiness 1.64, Sadness 2.62, Surprise 1.49
+    fold accuracy 0.878, balanced 0.879
+Subject-independent 5-fold cross-validation: 902 samples
+accuracy = 0.920   balanced accuracy (mean recall per class) = 0.873
+confusion matrix (rows = actual, columns = predicted): Neutral, Anger, Disgust, Fear, Happiness, Sadness, Surprise
+    Neutral   552    19     0    19     0     2     1
+      Anger     3    39     1     0     0     2     0
+    Disgust     1     0    56     0     2     0     0
+       Fear     0     2     0    20     3     0     0
+  Happiness     0     0     1     5    63     0     0
+    Sadness     3     6     0     0     0    19     0
+   Surprise     1     0     0     1     0     0    81
+              precision    recall  f1-score   support
+
+     Neutral      0.986     0.931     0.958       593
+       Anger      0.591     0.867     0.703        45
+     Disgust      0.966     0.949     0.957        59
+        Fear      0.444     0.800     0.571        25
+   Happiness      0.926     0.913     0.920        69
+     Sadness      0.826     0.679     0.745        28
+    Surprise      0.988     0.976     0.982        83
+
+    accuracy                          0.920       902
+   macro avg      0.818     0.873     0.834       902
+weighted avg      0.940     0.920     0.927       902
+
+... figure saved: results\ex4\cv\cnn_emotion_01.png

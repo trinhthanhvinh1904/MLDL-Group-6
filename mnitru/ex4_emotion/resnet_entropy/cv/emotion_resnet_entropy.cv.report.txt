@@ -1,0 +1,24 @@
+Subject-independent 5-fold cross-validation: 902 samples
+accuracy = 0.963   balanced accuracy (mean recall per class) = 0.911
+confusion matrix (rows = actual, columns = predicted): Neutral, Anger, Disgust, Fear, Happiness, Sadness, Surprise
+    Neutral   582     5     0     2     3     1     0
+      Anger     3    37     2     0     0     3     0
+    Disgust     1     1    57     0     0     0     0
+       Fear     2     0     0    23     0     0     0
+  Happiness     0     0     0     0    69     0     0
+    Sadness     3     4     0     1     0    20     0
+   Surprise     2     0     0     0     0     0    81
+              precision    recall  f1-score   support
+
+     Neutral      0.981     0.981     0.981       593
+       Anger      0.787     0.822     0.804        45
+     Disgust      0.966     0.966     0.966        59
+        Fear      0.885     0.920     0.902        25
+   Happiness      0.958     1.000     0.979        69
+     Sadness      0.833     0.714     0.769        28
+    Surprise      1.000     0.976     0.988        83
+
+    accuracy                          0.963       902
+   macro avg      0.916     0.911     0.913       902
+weighted avg      0.963     0.963     0.963       902
+

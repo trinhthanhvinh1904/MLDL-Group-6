@@ -1,0 +1,37 @@
+same samples, labels, subjects and folds: yes (920 photos, 123 subjects)
+recall                 AAM + SVM           CNN    ResNet50V2     n
+Male                       70.4%         89.4%         93.4%   301
+Female                     91.9%         85.3%         94.5%   619
+accuracy                   84.9%         86.6%         94.1%
+balanced accuracy          81.2%         87.3%         93.9%
+macro-F1                   82.2%         85.5%         93.4%
+per person, majority vote of the photos:
+  AAM + SVM: 106/123 correct (86.2%); Male 27/39, Female 79/84; wrong: Subject101, Subject105, Subject107, Subject120, Subject131, Subject151, Subject160, Subject42, Subject45, Subject50, Subject505, Subject52, Subject57, Subject63, Subject82, Subject99, Subject999
+  CNN: 105/123 correct (85.4%); Male 34/39, Female 71/84; wrong: Subject105, Subject106, Subject110, Subject120, Subject130, Subject139, Subject14, Subject147, Subject149, Subject157, Subject160, Subject42, Subject502, Subject56, Subject57, Subject59, Subject73, Subject83
+  ResNet50V2: 116/123 correct (94.3%); Male 36/39, Female 80/84; wrong: Subject102, Subject105, Subject110, Subject147, Subject160, Subject42, Subject56
+
+difference in points [95% CI, 5000 bootstrap draws of subjects]
+CNN - AAM + SVM: accuracy +1.7 [-5.3, +8.5], balanced accuracy +6.2 [-1.3, +13.3], macro-F1 +3.3 [-4.5, +10.7]
+ResNet50V2 - AAM + SVM: accuracy +9.2 [+3.4, +15.1], balanced accuracy +12.8 [+5.9, +19.6], macro-F1 +11.2 [+4.6, +18.0]
+ResNet50V2 - CNN: accuracy +7.5 [+2.0, +13.2], balanced accuracy +6.6 [+2.0, +11.4], macro-F1 +7.9 [+2.2, +14.2]
+... figure saved: ../results/ex5/recall_gender.png
+
+920 photos, 123 subjects, 187 AAM parameters; photos: Male 301, Female 619
+always Female: accuracy 0.673, balanced accuracy 0.500
+AAM + linear SVM, 5-fold, subject split: accuracy 0.849, balanced accuracy 0.812
+  confusion matrix (rows = actual, columns = predicted) ['Male', 'Female']: [[212, 89], [50, 569]]
+AAM + linear SVM, 5-fold, random split: accuracy 0.978, balanced accuracy 0.975
+  confusion matrix (rows = actual, columns = predicted) ['Male', 'Female']: [[291, 10], [10, 609]]
+
+GenderResNet, 4 head seeds, same 5 folds
+GenderResNet head seed 0: accuracy 0.941 balanced 0.939 persons correct 0.943
+GenderResNet head seed 1: accuracy 0.949 balanced 0.943 persons correct 0.943
+GenderResNet head seed 2: accuracy 0.938 balanced 0.934 persons correct 0.935
+GenderResNet head seed 3: accuracy 0.935 balanced 0.928 persons correct 0.927
+
+Identity recognition on this dataset (AAM + linear SVM, 1 class per subject)
+920 photos, 123 subjects; photos per subject: min 2 median 8 max 16; <=2 photos: 16 subjects
+sequences per subject: min 1 median 5 max 11; only one sequence: 15 subjects
+chance (always the most frequent subject): 1.7%
+random photos held out: accuracy 0.986, mean recall per subject 0.984; subjects with one sequence 1.000, others 0.985
+whole sequences held out: accuracy 0.953, mean recall per subject 0.863; subjects with one sequence 0.000, others 0.985
