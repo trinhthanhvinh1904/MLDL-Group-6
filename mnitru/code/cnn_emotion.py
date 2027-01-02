@@ -513,7 +513,15 @@ class EmotionCNN(KerasFaceAnalyzerBase):
         """Model from image to class probabilities, given the model returned by _fit."""
         return model
 
+    def _class_entropy(self, X, X_aug, Y, groups, epochs):
+        """None: every photo is seen once per epoch (see EntropySampling)."""
+        return None
+
     def _fit(self, X, X_aug, Y, groups, epochs, history_path=None, verbose=2):
+        class_entropy = self._class_entropy(X, X_aug, Y, groups, epochs)
+        return self._train_network(X, X_aug, Y, groups, epochs, class_entropy, history_path, verbose)
+
+    def _train_network(self, X, X_aug, Y, groups, epochs, class_entropy=None, history_path=None, verbose=0):
         """Train with a validation set made of held-out subjects; return the model of the best epoch."""
         keras.utils.set_random_seed(self._seed)
         y = np.argmax(Y, axis=1)
@@ -526,7 +534,8 @@ class EmotionCNN(KerasFaceAnalyzerBase):
         if history_path is not None:
             callbacks.append(keras.callbacks.CSVLogger(history_path, separator=',', append=False))
         versions = np.concatenate([X[train][:, np.newaxis], X_aug[train]], axis=1)   # clean + augmented
-        data = _RandomVersionDataset(versions, Y[train], weights[y[train]], self._batch_size, self._seed)
+        data = _RandomVersionDataset(versions, Y[train], weights[y[train]], self._batch_size, self._seed,
+                                     sampling_weight=None if class_entropy is None else class_entropy[y[train]])
         model.fit(data, validation_data=(X[val], Y[val], weights[y[val]]), epochs=epochs,
                   callbacks=callbacks, verbose=verbose)
         return model
@@ -662,9 +671,8 @@ class EmotionResNet(EmotionCNN):
         self._compile_train_model(model)
         return model
 
-    def _class_entropy(self, F, F_aug, Y, groups, epochs):
-        """None: every photo is seen once per epoch (see EmotionResNetEntropy)."""
-        return None
+    def _train_network(self, F, F_aug, Y, groups, epochs):
+        return self._train_head(F, F_aug, Y, epochs)     # no validation set: the subjects are not needed
 
     def _train_head(self, F, F_aug, Y, epochs, class_entropy=None, verbose=0, **kwargs):
         keras.utils.set_random_seed(self._seed)
@@ -694,13 +702,10 @@ class EmotionResNet(EmotionCNN):
         return full
 
 
-class EmotionResNetEntropy(EmotionResNet):
-    """EmotionResNet with entropy-based sampling: photos of the classes the network is unsure about are drawn
-    more often, instead of every photo once per epoch. The class weights of the loss are kept.
-
-    4 seeds, same 5 folds: Anger +4, Fear +2, Sadness +4 points of recall, Neutral -1; balanced accuracy
-    88.6 -> 90.0, 95% CI of the difference [-0.1, +2.9]: a likely gain, not a proven one. Without the class
-    weights, or with the entropy measured on training photos after every epoch, there is no gain.
+class EntropySampling():
+    """Entropy-based sampling (put it before EmotionCNN or EmotionResNet in the bases): photos of the classes the
+    network is unsure about are drawn more often, instead of every photo once per epoch. The class weights of
+    the loss are kept.
 
     The entropy H(p) = -sum p log2(p) of a prediction is 0 when the network is certain. It is measured on
     subjects left out of the training part (4 inner folds): on photos already learnt it is close to 0 for
@@ -709,15 +714,35 @@ class EmotionResNetEntropy(EmotionResNet):
 
     _entropy_floor = 0.1    # minimum, as a fraction of the highest class entropy: no class is forgotten
 
-    def _class_entropy(self, F, F_aug, Y, groups, epochs):
+    def _class_entropy(self, X, X_aug, Y, groups, epochs):
         y = np.argmax(Y, axis=1)
         P = np.zeros(Y.shape)
         for train, val in self._subject_folds(y, groups, 4):
-            P[val] = self._train_head(F[train], F_aug[train], Y[train], epochs).predict(F[val], verbose=0)
+            P[val] = self._train_network(X[train], X_aug[train], Y[train], groups[train], epochs).predict(X[val], verbose=0)
+        return self._entropy_per_class(P, y)
+
+    def _entropy_per_class(self, P, y):
         entropy = -np.sum(P * np.log2(np.clip(P, 1e-12, 1)), axis=1)
-        class_entropy = np.array([entropy[y == c].mean() for c in range(Y.shape[1])])
+        class_entropy = np.array([entropy[y == c].mean() for c in range(P.shape[1])])
         print('class entropy (bits): ' + ', '.join('{} {:.2f}'.format(l, h) for l, h in zip(self._g_emotion_labels, class_entropy)))
         return np.maximum(class_entropy, self._entropy_floor * class_entropy.max())
+
+
+class EmotionCNNEntropy(EntropySampling, EmotionCNN):
+    """EmotionCNN with entropy-based sampling.
+
+    3 seeds, same 5 folds: balanced accuracy 85.9 -> 86.3, 95% CI of the difference [-1.7, +2.4], accuracy
+    92.4 -> 91.6: no measurable gain, unlike EmotionResNetEntropy. Training takes 5 times longer.
+    """
+
+
+class EmotionResNetEntropy(EntropySampling, EmotionResNet):
+    """EmotionResNet with entropy-based sampling.
+
+    4 seeds, same 5 folds: Anger +4, Fear +2, Sadness +4 points of recall, Neutral -1; balanced accuracy
+    88.6 -> 90.0, 95% CI of the difference [-0.1, +2.9]: a likely gain, not a proven one. Without the class
+    weights, or with the entropy measured on training photos after every epoch, there is no gain.
+    """
 
 
 class GenderLabels():
@@ -789,7 +814,7 @@ def main(argv):
     analyzer.test(output_dir, model_fname)
 
 _g_analyzers = {'MyKerasFaceAnalyzer': MyKerasFaceAnalyzer, 'EmotionCNN': EmotionCNN, 'EmotionResNet': EmotionResNet,
-                'EmotionResNetEntropy': EmotionResNetEntropy,
+                'EmotionCNNEntropy': EmotionCNNEntropy, 'EmotionResNetEntropy': EmotionResNetEntropy,
                 'GenderCNN': GenderCNN, 'GenderResNet': GenderResNet}
 
 if __name__ == '__main__':
